@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, status
 from fastapi.responses import HTMLResponse
 from utils.dependencies import templates
+from scrapers.upko import UpkoScraper
 
 
 router = APIRouter()
@@ -9,15 +10,15 @@ router = APIRouter()
 @router.get('/movie/{name}', response_class=HTMLResponse)
 async def find_movie(request: Request, name: str):
     
-    print(name.lower())
-    a = ['breaking bad']
+    upko = UpkoScraper(target=name)
+    movie_find = await upko.extract_movie_url()
     
-    if name not in a:
-        template = "404.html"
+    if movie_find:
+        return templates.TemplateResponse(
+            request=request, name="movie_finded.html", context={'movie_name': name.capitalize(), 'seasons': movie_find}, status_code=status.HTTP_200_OK,
+        )
     else:
-        template = "movie_finded.html"
+        return templates.TemplateResponse(
+            request=request, name="404.html", status_code=status.HTTP_404_NOT_FOUND,
+        )
     
-    
-    return templates.TemplateResponse(
-        request=request, name=template, context={"movie_name": name}
-    )
