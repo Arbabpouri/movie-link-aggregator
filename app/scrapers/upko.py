@@ -2,6 +2,7 @@ import httpx
 from bs4 import BeautifulSoup
 from utils.functions import best_fuzzy_match
 
+
 class UpkoScraper:
     
     def __init__(self, target: str):

@@ -13,7 +13,7 @@ def best_fuzzy_match(target: str, texts: list[str]) -> str | None:
         
         ratio = fuzz.token_sort_ratio(text.lower(), target.lower())
         
-        if ratio >= percentage:
+        if ratio > percentage:
             percentage = ratio
             text_selected = text
 
