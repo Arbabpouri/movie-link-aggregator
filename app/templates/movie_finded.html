@@ -3,209 +3,798 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
   <title>دانلود سریال {{ movie_name }}</title>
-  <meta name="theme-color" content="#0f1115" />
-  <link rel="stylesheet" href="Fonts/IRANSans/css/style.css" />
+  <meta name="theme-color" content="#05060f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    html, body {
-      height: 100%;
-      margin: 0; padding: 0;
+    /* ---------- پایه ---------- */
+    :root {
+      --bg: #05060f;
+      --txt: #eef2ff;
+      --muted: #9aa3c7;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --stroke: rgba(255, 255, 255, .09);
+      --panel: rgba(15, 18, 38, .55);
     }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body { min-height: 100%; }
 
     body {
-      font-family: 'IRANSans', sans-serif;
-      background: linear-gradient(-45deg, #1d1d1d, #0f0f0f, #1d1d1d, #0f0f0f);
-      background-size: 400% 400%;
-      animation: gradientBG 15s ease infinite;
-      color: #f1f1f1;
-      direction: rtl; text-align: center;
-      display: flex; flex-direction: column;
-      min-height: 100vh; position: relative; overflow-x: hidden;
+      margin: 0;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @supports (height: 100svh) {
+      body { min-height: 100svh; }
     }
 
-    .container {
-      max-width: 900px; margin: auto;
-      padding: 2rem 1rem; flex: 1; width: 100%;
-      box-sizing: border-box; position: relative; z-index: 2;
+    ::selection { background: rgba(139, 92, 246, .45); color: #fff; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #070818; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--violet), var(--cyan));
+      border-radius: 8px;
     }
 
-    header {
-      font-size: 32px; font-weight: bold;
-      color: #e63946; margin-top: 2rem; margin-bottom: 2rem;
-      text-shadow: 0 0 12px rgba(230, 57, 70, 0.4);
-      padding: 0 10px; z-index: 2;
-    }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
 
-    .bg2 {
-      background: rgba(40, 40, 40, 0.92);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
-      border: 1px solid #2e2e2e;
-      margin-bottom: 3rem;
-      position: relative; z-index: 2;
-      text-align: right;
-    }
-
-    /* فصل اصلی */
-    details {
-      margin: 1rem 0;
-      border-radius: 12px;
+    /* ---------- فضای کیهانی (ثابت و سبک) ---------- */
+    .space {
+      position: fixed;
+      inset: 0;
       overflow: hidden;
-      transition: all 0.4s ease;
-      background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
-      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      z-index: 0;
+      pointer-events: none;
     }
 
-    details[open] {
-      box-shadow: 0 0 25px rgba(255, 80, 80, 0.3);
+    .nebula {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(560px 420px at 16% 18%, rgba(124, 58, 237, .22), transparent 70%),
+        radial-gradient(640px 460px at 84% 12%, rgba(34, 211, 238, .12), transparent 70%),
+        radial-gradient(760px 560px at 50% 96%, rgba(236, 72, 153, .10), transparent 70%);
     }
 
-    summary {
-      cursor: pointer;
-      padding: 1rem 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: bold;
-      font-size: 20px;
-      background: linear-gradient(135deg, #e63946, #ff6b6b);
-      color: #fff;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-      list-style: none;
+    .stars { position: absolute; inset: -300px; }
+
+    .stars.s1 {
+      background-image:
+        radial-gradient(1px 1px at 18px 32px, rgba(255, 255, 255, .85), transparent 55%),
+        radial-gradient(1px 1px at 76px 118px, rgba(255, 255, 255, .6), transparent 55%),
+        radial-gradient(1px 1px at 142px 58px, rgba(203, 213, 255, .8), transparent 55%),
+        radial-gradient(1px 1px at 198px 168px, rgba(255, 255, 255, .5), transparent 55%),
+        radial-gradient(1px 1px at 40px 190px, rgba(255, 255, 255, .5), transparent 55%);
+      background-size: 220px 220px;
+      animation: drift1 110s linear infinite, tw1 5s ease-in-out infinite alternate;
     }
 
-    summary:hover {
-      filter: brightness(1.1);
+    .stars.s2 {
+      background-image:
+        radial-gradient(1.6px 1.6px at 52px 92px, rgba(255, 255, 255, .9), transparent 55%),
+        radial-gradient(1.6px 1.6px at 168px 186px, rgba(186, 230, 253, .8), transparent 55%),
+        radial-gradient(1.4px 1.4px at 246px 46px, rgba(255, 255, 255, .65), transparent 55%);
+      background-size: 300px 300px;
+      animation: drift2 150s linear infinite, tw2 7s ease-in-out infinite alternate;
     }
 
-    summary::after {
-      content: "▶";
-      font-size: 18px;
-      transition: transform 0.3s ease;
+    .grid-floor {
+      position: absolute;
+      left: -40%; right: -40%; bottom: -14%; height: 46%;
+      background-image:
+        linear-gradient(rgba(139, 92, 246, .22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, .22) 1px, transparent 1px);
+      background-size: 42px 42px;
+      transform: perspective(480px) rotateX(62deg);
+      transform-origin: 50% 0;
+      -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 92%);
+      mask-image: linear-gradient(to top, #000 35%, transparent 92%);
+      opacity: .4;
     }
 
-    details[open] > summary::after {
-      transform: rotate(90deg);
+    .shooting {
+      position: absolute;
+      width: 170px; height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95));
+      opacity: 0;
     }
 
-    /* زیر-قسمت‌ها */
-    details details {
-      margin: 0.8rem 0;
-      border-radius: 10px;
-      overflow: hidden;
-      transition: all 0.4s ease;
-      background: linear-gradient(135deg, #3a3a3a, #4a4a4a);
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      margin-right: 1.5rem;
+    .shooting::after {
+      content: "";
+      position: absolute;
+      right: -3px; top: 50%;
+      width: 7px; height: 7px;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px 3px rgba(255, 255, 255, .85);
     }
 
-    details details summary {
-      font-size: 17px;
-      background: linear-gradient(135deg, #555, #777);
+    .sh-a { top: 9%; left: -12%; animation: shoot 11s ease-in 3s infinite; }
+
+    .sh-b {
+      top: 26%; left: -18%; width: 120px;
+      background: linear-gradient(90deg, transparent, rgba(165, 243, 252, .9));
+      animation: shoot 14s ease-in 9s infinite;
     }
 
-    details details summary::after {
-      color: #ddd;
-      font-size: 16px;
+    .sh-b::after {
+      background: #a5f3fc;
+      box-shadow: 0 0 12px 3px rgba(165, 243, 252, .8);
     }
 
-    details details[open] {
-      box-shadow: 0 0 20px rgba(200, 200, 200, 0.2);
-    }
-
-    .quality-links {
-      padding: 1rem 2rem;
-      background: #444;
-      text-align: center;
-    }
-
-    .quality-links a {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff6b6b, #ffa6a6);
-      color: #fff;
-      border-radius: 40px;
-      padding: 12px 28px;
-      text-decoration: none;
-      font-size: 16px;
-      margin: 10px 8px 0 0;
+    /* ---------- نوار فیلم ---------- */
+    .filmstrip {
       position: relative;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 14px rgba(255, 80, 80, 0.4);
+      z-index: 2;
+      height: 28px;
+      background-color: #0a0c1e;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .14) 2.2px, transparent 2.8px),
+        radial-gradient(circle, rgba(255, 255, 255, .14) 2.2px, transparent 2.8px);
+      background-size: 24px 8px;
+      background-position: center 5px, center calc(100% - 5px);
+      background-repeat: repeat-x;
+      border-block: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    /* ---------- قالب اصلی ---------- */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2rem 1.1rem 1rem;
+      flex: 1;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding-top: .5rem;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -30px; left: 50%;
+      transform: translateX(-50%);
+      width: min(640px, 94vw);
+      height: 280px;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgba(139, 92, 246, .16), transparent 72%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .45rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), var(--panel);
+      border: 1px solid var(--stroke);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 0 12px rgba(236, 72, 153, .45);
+    }
+
+    .brand-icon svg { width: 10px; height: 10px; color: #fff; }
+
+    .brand-name {
+      font-size: .95rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      background: linear-gradient(90deg, #e2e8f0, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .movie-title {
+      position: relative;
+      margin: .9rem auto 0;
+      max-width: 22ch;
+      font-size: clamp(1.6rem, 6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.5;
+      color: #f8faff;
+      overflow-wrap: anywhere;
+      text-shadow:
+        0 .025em 0 rgba(207, 195, 255, .85),
+        0 .055em 0 rgba(139, 92, 246, .55),
+        0 .1em .08em rgba(0, 0, 0, .45),
+        0 0 .6em rgba(139, 92, 246, .25);
+      animation: rise .8s .15s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    .ticket {
+      width: min(280px, 66%);
+      height: 7px;
+      margin: 1rem auto 0;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      box-shadow: 0 0 16px rgba(139, 92, 246, .4);
+      animation: rise .8s .25s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: 1rem;
+      animation: rise .8s .3s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .4rem .95rem;
+      border-radius: 999px;
+      font-size: .84rem;
       font-weight: 700;
+      color: #cbd5f5;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), var(--panel);
+      border: 1px solid var(--stroke);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
     }
 
-    .quality-links a:hover {
-      background: linear-gradient(135deg, #ff6b6b, #ffcccc);
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(255, 120, 120, 0.5);
-      color: #000;
+    .badge svg { width: 13px; height: 13px; }
+
+    .badge-found {
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, .35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(16, 185, 129, .10));
     }
 
-    footer {
-      background: #222; color: #bbb;
-      padding: 1.5rem 1rem; font-size: 14px; text-align: center;
-      border-top: 1px solid #444;
-      box-shadow: inset 0 1px 5px rgba(255, 0, 0, 0.2);
-      font-weight: 500; position: relative; z-index: 2;
+    .badge-count {
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, .35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(139, 92, 246, .12));
     }
 
-    footer a {
-      color: #e63946; text-decoration: none;
-      font-weight: 700; margin: 0 8px;
-      transition: color 0.3s ease;
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
     }
 
-    footer a:hover {
-      color: #ff6b6b; text-decoration: underline;
+    .orb-1 {
+      top: 12%; right: 9%;
+      width: 13px; height: 13px;
+      background: radial-gradient(circle at 32% 30%, #a5f3fc, #0e7490);
+      box-shadow: 0 0 14px rgba(34, 211, 238, .5);
+      animation: floatY 7s ease-in-out infinite;
     }
 
-    @media (max-width: 600px) {
-      header { font-size: 24px; margin: 1.5rem 0; }
-      .container { padding: 1.5rem 0.5rem; }
-      .bg2 { padding: 1.5rem 1rem; }
-      summary { font-size: 16px; }
-      .quality-links a {
-        display: block; width: 100%; margin: 8px auto;
+    .orb-2 {
+      top: 48%; left: 8%;
+      width: 9px; height: 9px;
+      background: radial-gradient(circle at 32% 30%, #fde68a, #b45309);
+      box-shadow: 0 0 10px rgba(246, 183, 60, .45);
+      animation: floatY 8.5s 1s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      top: 80%; right: 14%;
+      width: 7px; height: 7px;
+      background: radial-gradient(circle at 32% 30%, #f9a8d4, #be185d);
+      box-shadow: 0 0 10px rgba(236, 72, 153, .45);
+      animation: floatY 6s .5s ease-in-out infinite;
+    }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .9rem;
+      margin: 2rem auto 1.1rem;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .sec-label::before, .sec-label::after {
+      content: "";
+      height: 1px;
+      width: min(130px, 22vw);
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, .45));
+    }
+
+    .sec-label::after { background: linear-gradient(90deg, rgba(139, 92, 246, .45), transparent); }
+
+    /* ---------- پنل فصل‌ها (حاشیه شیشه‌ای ثابت) ---------- */
+    .bg2 {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto 2.6rem;
+      padding: 1.2rem;
+      border-radius: 24px;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(165deg, rgba(19, 22, 46, .72), rgba(10, 11, 28, .82)) padding-box,
+        linear-gradient(135deg, rgba(139, 92, 246, .45), rgba(34, 211, 238, .30) 40%, rgba(236, 72, 153, .30) 70%, rgba(139, 92, 246, .45)) border-box;
+      box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .75);
+      animation: rise .8s .2s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    /* ---------- کارت فصل ---------- */
+    .season {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+      border: 1px solid var(--stroke);
+      box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06);
+      margin-bottom: .9rem;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      animation: rise .6s cubic-bezier(.2, .8, .3, 1) backwards;
+      animation-delay: calc(.3s + min(calc(var(--i, 0) * .07s), .5s));
+    }
+
+    .season:last-child { margin-bottom: 0; }
+
+    .season:hover, .season[open] { border-color: rgba(139, 92, 246, .4); }
+
+    .season:not([open]):hover {
+      transform: perspective(900px) rotateX(1.2deg) rotateY(-1.4deg) translateY(-2px);
+      box-shadow: 0 20px 38px -18px rgba(0, 0, 0, .8), 0 0 20px -8px rgba(139, 92, 246, .3), inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+
+    .season[open] {
+      box-shadow: 0 18px 40px -20px rgba(88, 28, 235, .4), inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+
+    .season::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, .04) 47%, rgba(255, 255, 255, .09) 50%, rgba(255, 255, 255, .04) 53%, transparent 66%);
+      transform: translateX(130%);
+      transition: transform 1s ease;
+    }
+
+    .season:hover::before { transform: translateX(-130%); }
+
+    .season > summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding: .95rem 1.2rem;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, .16), rgba(139, 92, 246, .05) 42%, transparent 72%);
+      transition: filter .25s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .season > summary::-webkit-details-marker { display: none; }
+    .season > summary:hover { filter: brightness(1.1); }
+    .season[open] > summary { border-bottom: 1px solid rgba(255, 255, 255, .07); }
+
+    .s-main {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: 0;
+    }
+
+    .s-icon {
+      display: grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: #ddd6fe;
+      background: linear-gradient(135deg, rgba(139, 92, 246, .3), rgba(139, 92, 246, .1));
+      border: 1px solid rgba(139, 92, 246, .35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+    }
+
+    .s-icon svg { width: 18px; height: 18px; }
+    .s-name { overflow-wrap: anywhere; }
+
+    .s-meta, .e-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      flex: 0 0 auto;
+    }
+
+    .s-count, .e-count {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      padding: .3rem .7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--stroke);
+    }
+
+    .s-toggle, .e-toggle {
+      position: relative;
+      width: 26px; height: 26px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .13);
+      transition: transform .35s ease, background .3s ease;
+    }
+
+    .s-toggle::before, .s-toggle::after,
+    .e-toggle::before, .e-toggle::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      background: #e2e8f0;
+      border-radius: 2px;
+      transition: transform .35s ease, opacity .3s ease;
+    }
+
+    .s-toggle::before, .e-toggle::before { width: 11px; height: 2px; margin: -1px 0 0 -5.5px; }
+    .s-toggle::after, .e-toggle::after { width: 2px; height: 11px; margin: -5.5px 0 0 -1px; }
+
+    .season[open] .s-toggle, .episode[open] .e-toggle {
+      background: rgba(139, 92, 246, .32);
+      transform: rotate(180deg);
+    }
+
+    .season[open] .s-toggle::after, .episode[open] .e-toggle::after {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    /* ---------- قسمت‌ها ---------- */
+    .episodes {
+      display: grid;
+      gap: .8rem;
+      padding: 1rem 1.1rem 1.15rem;
+      margin-inline-start: 1.25rem;
+      padding-inline-start: 1.05rem;
+      border-inline-start: 2px dashed rgba(139, 92, 246, .25);
+    }
+
+    .episode {
+      border-radius: 13px;
+      overflow: hidden;
+      background: rgba(8, 10, 24, .55);
+      border: 1px solid rgba(255, 255, 255, .07);
+      box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .8);
+      transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .episode[open] {
+      border-color: rgba(34, 211, 238, .35);
+      box-shadow: 0 0 20px -8px rgba(34, 211, 238, .25), 0 8px 18px -14px rgba(0, 0, 0, .8);
+    }
+
+    .episode > summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .7rem;
+      padding: .75rem .95rem;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: background .25s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .episode > summary::-webkit-details-marker { display: none; }
+    .episode > summary:hover { background: rgba(34, 211, 238, .05); }
+
+    .e-main {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      min-width: 0;
+    }
+
+    .e-play {
+      display: grid;
+      place-items: center;
+      width: 32px; height: 32px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      color: #7dd3fc;
+      background: linear-gradient(135deg, rgba(34, 211, 238, .18), rgba(139, 92, 246, .14));
+      border: 1px solid rgba(34, 211, 238, .32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+    }
+
+    .e-play svg { width: 12px; height: 12px; margin-inline-start: -1.5px; }
+    .e-name { overflow-wrap: anywhere; }
+
+    /* ---------- دکمه‌های کیفیت (شیشه‌ای) ---------- */
+    .quality-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .65rem;
+      padding: .95rem 1rem 1.05rem;
+      border-top: 1px dashed rgba(255, 255, 255, .09);
+      background: linear-gradient(180deg, rgba(34, 211, 238, .04), rgba(34, 211, 238, .01));
+    }
+
+    .q-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .66rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 800;
+      color: #e3e9ff;
+      overflow-wrap: anywhere;
+      background-color: rgba(139, 92, 246, .10);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 18px -10px rgba(0, 0, 0, .6);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .q-btn svg { width: 15px; height: 15px; flex: 0 0 auto; color: #a5b4fc; }
+
+    .q-btn:hover {
+      transform: translateY(-2px);
+      background-color: rgba(139, 92, 246, .18);
+      border-color: rgba(167, 139, 250, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 22px -10px rgba(139, 92, 246, .45);
+    }
+
+    .q-btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 2.2rem 1rem;
+      font-size: .95rem;
+    }
+
+    /* ---------- فوتر ---------- */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 1.4rem 1rem 1.9rem;
+      color: var(--muted);
+      font-size: .9rem;
+      border-top: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(10, 12, 28, .6), rgba(5, 6, 15, .9));
+    }
+
+    .f-copy { margin: 0 0 .8rem; }
+
+    .f-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem 1rem;
+    }
+
+    .f-links a {
+      color: #cbd5f5;
+      text-decoration: none;
+      padding: .42rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+      transition: color .25s, border-color .25s, box-shadow .25s, transform .25s;
+    }
+
+    .f-links a:hover {
+      color: #fff;
+      border-color: rgba(139, 92, 246, .5);
+      box-shadow: 0 0 16px rgba(139, 92, 246, .25);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- انیمیشن‌ها (فقط transform/opacity) ---------- */
+    @keyframes drift1 { to { transform: translate3d(-220px, 220px, 0); } }
+    @keyframes drift2 { to { transform: translate3d(-300px, 300px, 0); } }
+    @keyframes tw1 { from { opacity: .85; } to { opacity: .45; } }
+    @keyframes tw2 { from { opacity: .8; } to { opacity: .4; } }
+
+    @keyframes shoot {
+      0% { transform: translate3d(0, 0, 0) rotate(24deg); opacity: 0; }
+      3% { opacity: 1; }
+      12% { transform: translate3d(125vw, 56vw, 0) rotate(24deg); opacity: 0; }
+      100% { transform: translate3d(125vw, 56vw, 0) rotate(24deg); opacity: 0; }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- ریسپانسیو ---------- */
+    @media (max-width: 640px) {
+      .container { padding: 1.4rem .8rem .6rem; }
+      .orb { display: none; }
+      .bg2 { padding: .85rem; border-radius: 19px; }
+      .season > summary { padding: .8rem .9rem; font-size: .96rem; }
+      .s-icon { width: 33px; height: 33px; border-radius: 10px; }
+      .s-icon svg { width: 15px; height: 15px; }
+      .episodes { margin-inline-start: .55rem; padding: .85rem .65rem .95rem; gap: .7rem; }
+      .episode > summary { padding: .68rem .75rem; }
+
+      .quality-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: .85rem .75rem .95rem;
+      }
+
+      .q-btn { width: 100%; padding: .72rem .5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .s-count, .e-count { display: none; }
+      .sec-label { margin: 1.6rem auto .9rem; }
+    }
+
+    @media (max-width: 360px) {
+      .quality-links { grid-template-columns: 1fr; }
+      .f-links a { padding: .38rem .85rem; font-size: .86rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
-
 <body>
-  <div class="container">
-    <h2>WhatsMyMovie</h2>
-    <header>{{ movie_name }}</header>
-
-    <div class="bg2">
-      {% for season, episodes in seasons.items() %}
-        <details>
-          <summary>فصل {{ season }}</summary>
-          {% for episode, qualitys in episodes.items() %}
-            <details>
-              <summary>قسمت {{ episode }}</summary>
-              <div class="quality-links">
-                {% for quality, url in qualitys.items() %}
-                  <a href="{{ url }}" target="_blank">کیفیت {{ quality }}</a>
-                {% endfor %}
-              </div>
-            </details>
-          {% endfor %}
-        </details>
-      {% endfor %}
-    </div>
+  <!-- پس‌زمینه فضایی -->
+  <div class="space" aria-hidden="true">
+    <div class="nebula"></div>
+    <div class="stars s1"></div>
+    <div class="stars s2"></div>
+    <div class="grid-floor"></div>
+    <span class="shooting sh-a"></span>
+    <span class="shooting sh-b"></span>
   </div>
 
-  <footer>
-    © 2025 همه حقوق محفوظ است |
-    <a href="#">تماس با ما</a> |
-    <a href="#">درباره ما</a> |
-    <a href="#">سیاست حفظ حریم خصوصی</a>
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="orb orb-1" aria-hidden="true"></span>
+      <span class="orb orb-2" aria-hidden="true"></span>
+      <span class="orb orb-3" aria-hidden="true"></span>
+
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+        </span>
+        <span class="brand-name">WhatsMyMovie</span>
+      </div>
+
+      <h1 class="movie-title">{{ movie_name }}</h1>
+      <div class="ticket" aria-hidden="true"></div>
+
+      <div class="badges">
+        <span class="badge badge-found">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          پیدا شد
+        </span>
+        <span class="badge badge-count">{{ seasons|length }} فصل</span>
+      </div>
+    </header>
+
+    <div class="sec-label">فصل‌ها و قسمت‌ها</div>
+
+    <section class="bg2">
+      {% for season, episodes in seasons.items() %}
+        <details class="season" style="--i: {{ loop.index }}" {% if loop.first %}open{% endif %}>
+          <summary>
+            <span class="s-main">
+              <span class="s-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5" /><line x1="7" y1="2" x2="7" y2="22" /><line x1="17" y1="2" x2="17" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><line x1="2" y1="7" x2="7" y2="7" /><line x1="2" y1="17" x2="7" y2="17" /><line x1="17" y1="17" x2="22" y2="17" /><line x1="17" y1="7" x2="22" y2="7" /></svg>
+              </span>
+              <span class="s-name">فصل {{ season }}</span>
+            </span>
+            <span class="s-meta">
+              <span class="s-count">{{ episodes|length }} قسمت</span>
+              <span class="s-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+
+          <div class="episodes">
+            {% for episode, qualitys in episodes.items() %}
+              <details class="episode">
+                <summary>
+                  <span class="e-main">
+                    <span class="e-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                    </span>
+                    <span class="e-name">قسمت {{ episode }}</span>
+                  </span>
+                  <span class="e-meta">
+                    <span class="e-count">{{ qualitys|length }} کیفیت</span>
+                    <span class="e-toggle" aria-hidden="true"></span>
+                  </span>
+                </summary>
+
+                <div class="quality-links">
+                  {% for quality, url in qualitys.items() %}
+                    <a class="q-btn" href="{{ url }}" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                      <span>کیفیت {{ quality }}</span>
+                    </a>
+                  {% endfor %}
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        </details>
+      {% else %}
+        <p class="empty">هنوز لینکی برای این عنوان ثبت نشده است.</p>
+      {% endfor %}
+    </section>
+  </main>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p class="f-copy">© 2025 همه حقوق محفوظ است</p>
+    <nav class="f-links">
+      <a href="#">تماس با ما</a>
+      <a href="#">درباره ما</a>
+      <a href="#">سیاست حفظ حریم خصوصی</a>
+    </nav>
   </footer>
 </body>
 </html>
