@@ -18,4 +18,7 @@ jobs:
           script: |
             cd /root/movie-link-aggregator
             git pull origin main
-            docker compose up -d --build
+            docker build -t movie-link-aggregator .
+            docker stop movie-link-aggregator || true
+            docker rm movie-link-aggregator || true
+            docker run -d --name movie-link-aggregator --restart unless-stopped -p 8080:8080 movie-link-aggregator
