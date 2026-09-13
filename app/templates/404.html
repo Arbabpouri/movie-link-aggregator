@@ -3,174 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 Not Found</title>
-  <meta name="theme-color" content="#0f1115" />
-  <link rel="stylesheet" href="Fonts/IRANSans/css/style.css" />
+  <meta name="color-scheme" content="dark" />
+  <title>404 | WhatsMyMovie</title>
+  <meta name="theme-color" content="#05060f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
+    /* ---------- پایه ---------- */
+    :root {
+      --bg: #05060f;
+      --txt: #eef2ff;
+      --muted: #9aa3c7;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --gold: #f6b73c;
+      --stroke: rgba(255, 255, 255, .09);
     }
 
-    body {
-      font-family: 'IRANSans', sans-serif;
-      background: radial-gradient(circle at center, #1d1d1d 0%, #0f0f0f 100%);
-      color: #f1f1f1;
-      direction: rtl;
-      text-align: center;
+    * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      direction: rtl;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 2rem 1rem;
+    @supports (height: 100svh) {
+      body { min-height: 100svh; }
+    }
+
+    ::selection { background: rgba(139, 92, 246, .45); color: #fff; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #070818; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--violet), var(--cyan));
+      border-radius: 8px;
+    }
+
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+
+    /* ---------- فضای کیهانی (ثابت و سبک) ---------- */
+    .space {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(560px 420px at 16% 18%, rgba(124, 58, 237, .22), transparent 70%),
+        radial-gradient(640px 460px at 84% 12%, rgba(34, 211, 238, .12), transparent 70%),
+        radial-gradient(760px 560px at 50% 96%, rgba(236, 72, 153, .10), transparent 70%);
+    }
+
+    .stars { position: absolute; inset: -300px; }
+
+    .stars.s1 {
+      background-image:
+        radial-gradient(1px 1px at 18px 32px, rgba(255, 255, 255, .85), transparent 55%),
+        radial-gradient(1px 1px at 76px 118px, rgba(255, 255, 255, .6), transparent 55%),
+        radial-gradient(1px 1px at 142px 58px, rgba(203, 213, 255, .8), transparent 55%),
+        radial-gradient(1px 1px at 198px 168px, rgba(255, 255, 255, .5), transparent 55%),
+        radial-gradient(1px 1px at 40px 190px, rgba(255, 255, 255, .5), transparent 55%);
+      background-size: 220px 220px;
+      animation: drift1 110s linear infinite, tw1 5s ease-in-out infinite alternate;
+    }
+
+    .stars.s2 {
+      background-image:
+        radial-gradient(1.6px 1.6px at 52px 92px, rgba(255, 255, 255, .9), transparent 55%),
+        radial-gradient(1.6px 1.6px at 168px 186px, rgba(186, 230, 253, .8), transparent 55%),
+        radial-gradient(1.4px 1.4px at 246px 46px, rgba(255, 255, 255, .65), transparent 55%);
+      background-size: 300px 300px;
+      animation: drift2 150s linear infinite, tw2 7s ease-in-out infinite alternate;
+    }
+
+    .grid-floor {
+      position: absolute;
+      left: -40%; right: -40%; bottom: -14%; height: 46%;
+      background-image:
+        linear-gradient(rgba(139, 92, 246, .22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, .22) 1px, transparent 1px);
+      background-size: 42px 42px;
+      transform: perspective(480px) rotateX(62deg);
+      transform-origin: 50% 0;
+      -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 92%);
+      mask-image: linear-gradient(to top, #000 35%, transparent 92%);
+      opacity: .5;
+    }
+
+    .beam {
+      position: absolute;
+      top: -4%; left: 50%;
+      width: min(620px, 96vw); height: 72%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(196, 181, 253, .10), rgba(139, 92, 246, .04) 55%, transparent 82%);
+      clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+    }
+
+    .shooting {
+      position: absolute;
+      width: 170px; height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95));
+      opacity: 0;
+    }
+
+    .shooting::after {
+      content: "";
+      position: absolute;
+      right: -3px; top: 50%;
+      width: 7px; height: 7px;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px 3px rgba(255, 255, 255, .85);
+    }
+
+    .sh-a { top: 9%; left: -12%; animation: shoot 11s ease-in 3s infinite; }
+
+    .sh-b {
+      top: 26%; left: -18%; width: 120px;
+      background: linear-gradient(90deg, transparent, rgba(165, 243, 252, .9));
+      animation: shoot 14s ease-in 9s infinite;
+    }
+
+    .sh-b::after {
+      background: #a5f3fc;
+      box-shadow: 0 0 12px 3px rgba(165, 243, 252, .8);
+    }
+
+    /* ---------- صحنه اصلی ---------- */
+    .scene {
+      position: relative;
+      z-index: 2;
       flex: 1;
-      width: 100%;
-      box-sizing: border-box;
-      position: relative;
-      z-index: 2;
-    }
-
-    header {
-      font-size: 32px;
-      font-weight: bold;
-      color: #e63946;
-      margin-top: 2rem;
-      margin-bottom: 2rem;
-      text-shadow: 0 0 12px rgba(230, 57, 70, 0.4);
-      padding: 0 10px;
-      z-index: 2;
-    }
-
-    .bg2 {
-      background: rgba(40, 40, 40, 0.92);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
-      border: 1px solid #2e2e2e;
-      margin-bottom: 3rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .bg2 .text-center:first-child {
-      font-size: 00px;
-      color: #ffb3b3;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-    }
-
-    .my-1 {
-      border-bottom: 1px solid #3a3a3a;
-      padding-bottom: 0.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    a.bg1 {
-      display: inline-block;
-      background: linear-gradient(135deg, #e63946, #ff6b6b);
-      color: #fff;
-      border-radius: 40px;
-      padding: 12px 28px;
-      text-decoration: none;
-      font-size: 16px;
-      margin: 8px;
-      position: relative;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 14px rgba(255, 80, 80, 0.4);
-      font-weight: 700;
-      z-index: 2;
-    }
-
-    a.bg1:hover {
-      background: linear-gradient(135deg, #ff6b6b, #ffcccc);
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(255, 120, 120, 0.5);
-      color: #000;
-    }
-
-    footer {
-      background: #222;
-      color: #bbb;
-      padding: 1.5rem 1rem;
-      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      border-top: 1px solid #444;
-      box-shadow: inset 0 1px 5px rgba(255, 0, 0, 0.2);
-      font-weight: 500;
+      padding: 3rem 1.25rem 2.5rem;
+    }
+
+    .code-wrap {
+      position: relative;
+      animation: rise .8s .05s cubic-bezier(.2, .8, .3, 1.15) backwards;
+    }
+
+    .code-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -16% -10%;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(139, 92, 246, .22), transparent 72%);
+    }
+
+    .code3d {
+      display: inline-block;
+      line-height: 1;
+      font-size: clamp(5rem, 23vw, 11.5rem);
+      font-weight: 900;
+      letter-spacing: .05em;
+      color: #f8faff;
+      text-shadow:
+        0 .025em 0 rgba(207, 195, 255, .9),
+        0 .055em 0 rgba(139, 92, 246, .6),
+        0 .1em .1em rgba(0, 0, 0, .5),
+        0 0 .8em rgba(139, 92, 246, .3);
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: -18px -26px;
+      animation: spin 10s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      border-radius: 50%;
+    }
+
+    .orbit::before {
+      top: -4px;
+      width: 9px; height: 9px;
+      margin-left: -4.5px;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    .orbit::after {
+      bottom: -4px;
+      width: 6px; height: 6px;
+      margin-left: -3px;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .msg {
+      margin: 1.6rem 0 .4rem;
+      font-size: clamp(1.3rem, 4.5vw, 2rem);
+      font-weight: 900;
+      color: #f5f7ff;
+      text-shadow: 0 0 22px rgba(139, 92, 246, .45);
+      animation: rise .8s .16s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    .sub {
+      margin: 0 auto;
+      max-width: 44ch;
+      color: var(--muted);
+      line-height: 2;
+      font-size: clamp(.92rem, 2.6vw, 1.02rem);
+      animation: rise .8s .26s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
+    /* ---------- المان‌های شناور ---------- */
+    .floaties {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .clapper {
+      position: absolute;
+      top: 5%; right: 7%;
+      width: 88px;
+      --rot: -9deg;
+      animation: floatY 7s ease-in-out infinite;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .45));
+    }
+
+    .cl-top {
+      height: 22px;
+      border-radius: 8px 8px 2px 2px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: repeating-linear-gradient(-45deg, #e7eaf6 0 9px, #10132a 9px 18px);
+      transform: rotate(-13deg) translateX(-5px);
+      transform-origin: 100% 100%;
+    }
+
+    .cl-body {
+      position: relative;
+      height: 54px;
+      margin-top: 3px;
+      border-radius: 2px 2px 10px 10px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: linear-gradient(160deg, #191d3a, #0d0f22);
+    }
+
+    .cl-body::before, .cl-body::after {
+      content: "";
+      position: absolute;
+      right: 10px; left: 10px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, .12);
+      top: 18px;
+    }
+
+    .cl-body::after { top: 29px; right: 22px; left: 22px; background: rgba(255, 255, 255, .08); }
+
+    .reel {
+      position: absolute;
+      bottom: 10%; left: 7%;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 6px solid #2b3060;
+      background: radial-gradient(circle, #0e1124 0 38%, transparent 39%);
+      box-shadow: 0 0 24px rgba(139, 92, 246, .22), inset 0 0 14px rgba(0, 0, 0, .7);
+      animation: spin 18s linear infinite;
+    }
+
+    .reel span {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 22px; height: 22px;
+      margin: -11px;
+      border-radius: 50%;
+      border: 3px solid #40478a;
+    }
+
+    .reel span:nth-child(1) { transform: rotate(0deg) translateY(-22px); }
+    .reel span:nth-child(2) { transform: rotate(72deg) translateY(-22px); }
+    .reel span:nth-child(3) { transform: rotate(144deg) translateY(-22px); }
+    .reel span:nth-child(4) { transform: rotate(216deg) translateY(-22px); }
+    .reel span:nth-child(5) { transform: rotate(288deg) translateY(-22px); }
+
+    .reel::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 13px; height: 13px;
+      margin: -6.5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6b73c, #b45309);
+      box-shadow: 0 0 8px rgba(246, 183, 60, .6);
+    }
+
+    /* ---------- فوتر ---------- */
+    .site-footer {
       position: relative;
       z-index: 2;
+      text-align: center;
+      padding: 1.4rem 1rem 1.9rem;
+      color: var(--muted);
+      font-size: .9rem;
+      border-top: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(10, 12, 28, .6), rgba(5, 6, 15, .9));
     }
 
-    footer a {
-      color: #e63946;
+    .f-copy { margin: 0 0 .8rem; }
+
+    .f-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem 1rem;
+    }
+
+    .f-links a {
+      color: #cbd5f5;
       text-decoration: none;
-      font-weight: 700;
-      margin: 0 8px;
-      transition: color 0.3s ease;
+      padding: .42rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+      transition: color .25s, border-color .25s, box-shadow .25s, transform .25s;
     }
 
-    footer a:hover {
-      color: #ff6b6b;
-      text-decoration: underline;
+    .f-links a:hover {
+      color: #fff;
+      border-color: rgba(139, 92, 246, .5);
+      box-shadow: 0 0 16px rgba(139, 92, 246, .25);
+      transform: translateY(-2px);
     }
 
-    /* انیمیشن قطره ها با رنگ خاکستری ملایم */
+    /* ---------- انیمیشن‌ها (فقط transform/opacity) ---------- */
+    @keyframes drift1 { to { transform: translate3d(-220px, 220px, 0); } }
+    @keyframes drift2 { to { transform: translate3d(-300px, 300px, 0); } }
+    @keyframes tw1 { from { opacity: .85; } to { opacity: .45; } }
+    @keyframes tw2 { from { opacity: .8; } to { opacity: .4; } }
 
-    @media (max-width: 600px) {
-      body {
-        font-size: 14px;
-      }
+    @keyframes shoot {
+      0% { transform: translate3d(0, 0, 0) rotate(24deg); opacity: 0; }
+      3% { opacity: 1; }
+      12% { transform: translate3d(125vw, 56vw, 0) rotate(24deg); opacity: 0; }
+      100% { transform: translate3d(125vw, 56vw, 0) rotate(24deg); opacity: 0; }
+    }
 
-      header {
-        font-size: 24px;
-        margin-top: 1.5rem;
-        margin-bottom: 1.5rem;
-        padding: 0 10px;
-      }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-      .container {
-        padding: 1.5rem 0.5rem;
-      }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+    }
 
-      .bg2 {
-        padding: 1.5rem 1rem;
-      }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-      .bg2 .text-center:first-child {
-        font-size: 18px;
-      }
+    /* ---------- ریسپانسیو ---------- */
+    @media (max-width: 720px) {
+      .clapper { width: 66px; top: 3%; right: 4%; }
+      .reel { width: 58px; height: 58px; border-width: 5px; bottom: 7%; left: 4%; }
+      .reel span { width: 16px; height: 16px; margin: -8px; border-width: 2.5px; }
+      .reel span:nth-child(1) { transform: rotate(0deg) translateY(-16px); }
+      .reel span:nth-child(2) { transform: rotate(72deg) translateY(-16px); }
+      .reel span:nth-child(3) { transform: rotate(144deg) translateY(-16px); }
+      .reel span:nth-child(4) { transform: rotate(216deg) translateY(-16px); }
+      .reel span:nth-child(5) { transform: rotate(288deg) translateY(-16px); }
+    }
 
-      a.bg1 {
-        display: block;
-        width: 90%;
-        max-width: 320px;
-        margin: 10px auto;
-        padding: 14px 0;
-        font-size: 18px;
+    @media (max-width: 560px) {
+      .floaties { display: none; }
+      .scene { padding: 2.5rem 1rem 2rem; }
+      .grid-floor { opacity: .35; }
+      .f-links a { padding: .38rem .85rem; font-size: .86rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>404</header>
-    <header>متاسفانه چیزی یافت نشد</header>
-
+  <!-- پس‌زمینه فضایی -->
+  <div class="space" aria-hidden="true">
+    <div class="nebula"></div>
+    <div class="stars s1"></div>
+    <div class="stars s2"></div>
+    <div class="grid-floor"></div>
+    <span class="beam"></span>
+    <span class="shooting sh-a"></span>
+    <span class="shooting sh-b"></span>
   </div>
 
-  <footer>
-    © 2025 همه حقوق محفوظ است |
-    <a href="#">تماس با ما</a> |
-    <a href="#">درباره ما</a> |
-    <a href="#">سیاست حفظ حریم خصوصی</a>
+  <main class="scene">
+    <div class="floaties" aria-hidden="true">
+      <div class="clapper">
+        <div class="cl-top"></div>
+        <div class="cl-body"></div>
+      </div>
+      <div class="reel"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="code-wrap">
+      <span class="orbit" aria-hidden="true"></span>
+      <span class="code3d">404</span>
+    </div>
+
+    <h1 class="msg">متاسفانه چیزی یافت نشد</h1>
+    <p class="sub">
+      فیلم یا سریالی که دنبالش بودی تو این کهکشان پیدا نشد؛<br />
+      شاید آدرس اشتباهه یا مطلبی که می‌خواستی حذف شده.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="f-copy">© 2025 همه حقوق محفوظ است</p>
+    <nav class="f-links">
+      <a href="#">تماس با ما</a>
+      <a href="#">درباره ما</a>
+      <a href="#">سیاست حفظ حریم خصوصی</a>
+    </nav>
   </footer>
 </body>
 </html>
