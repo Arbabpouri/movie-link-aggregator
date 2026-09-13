@@ -21,4 +21,4 @@ jobs:
             docker build -t movie-link-aggregator .
             docker stop movie-link-aggregator || true
             docker rm movie-link-aggregator || true
-            docker run -d --name movie-link-aggregator --restart unless-stopped -p 8080:8080 movie-link-aggregator
+            docker run -d --name movie-link-aggregator --restart unless-stopped -p 443:443 movie-link-aggregator
