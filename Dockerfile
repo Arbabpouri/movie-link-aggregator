@@ -1,4 +1,3 @@
-# Install uv
 FROM python:3.13-slim AS builder
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
@@ -16,7 +15,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable
 
 FROM python:3.13-slim
-WORKDIR /app
+WORKDIR /app/app
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
